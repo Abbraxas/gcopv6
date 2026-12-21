@@ -1,0 +1,326 @@
+{
+  "name": "AxiomRobot",
+  "description": "sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ ᴜᴘʟᴏᴀᴅ ʙʏ :- ᴀʟᴏɴᴇ ᴄᴏᴅᴇʀ — Heroku app manifest for AxiomRobot",
+  "stack": "heroku-24",
+  "buildpacks": [
+    {
+      "url": "heroku-community/apt"
+    },
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "env": {
+    "TOKEN": {
+      "description": "Telegram bot token in the format 123456:ABC... — REQUIRED (the app exits if this is missing)",
+      "required": true
+    },
+    "DB_URL": {
+      "description": "Primary MongoDB / database connection string used by the bot — REQUIRED (the app exits if this is missing)",
+      "required": true
+    },
+    "DB_URL2": {
+      "description": "Optional secondary DB connection string. If not set, DB_URL will be used.",
+      "required": false
+    },
+    "API_ID": {
+      "description": "Telegram API_ID (integer). Recommended for user/client features (Pyrogram/Telethon).",
+      "required": true,
+      "value": ""
+    },
+    "API_HASH": {
+      "description": "Telegram API_HASH. Recommended when using user clients.",
+      "required": true
+    },
+    "TELEGRAPH_TOKEN": {
+      "description": "Telegraph access token used by telegraph.aio for uploads (optional but recommended for telegraph features).",
+      "required": false
+    },
+    "ELEVENLABS_API_KEY": {
+      "description": "ElevenLabs TTS API key (optional)",
+      "required": false
+    },
+    "IMAGE_UPLOAD_KEY": {
+      "description": "Image upload service key (optional)",
+      "required": false
+    },
+    "FALLEN_API_KEY": {
+      "description": "Multi-platform media API key (used in inline plugin). A default fallback exists in code, but set your own for reliability.",
+      "required": false
+    },
+    "GROQ_API_KEY": {
+      "description": "Chatbot and AI key. Set any of the AI keys; several keys of one provider can be separated with spaces.",
+      "required": false,
+      "value": "0"
+    },
+    "GEMINI_API_KEY": {
+      "description": "Chatbot and AI key. Set any of the AI keys; several keys of one provider can be separated with spaces.",
+      "required": false
+    },
+    "GOOGLE_GEMINI_API_KEY": {
+      "description": "Google Gemini API key (optional)",
+      "required": false
+    },
+    "CF_ACCOUNT_ID": {
+      "description": "Chatbot and AI key. Set any of the AI keys; several keys of one provider can be separated with spaces.",
+      "required": false
+    },
+    "CF_API_TOKEN": {
+      "description": "Chatbot and AI key. Set any of the AI keys; several keys of one provider can be separated with spaces.",
+      "required": false
+    },
+    "MONSTER_API_KEY": {
+      "description": "Optional third-party API key",
+      "required": false
+    },
+    "REPLICATE_API_TOKEN": {
+      "description": "Replicate API token (optional)",
+      "required": false
+    },
+    "AXIOM_OWNER_ID": {
+      "description": "Leave empty. It follows OWNER_ID. Only set it to open a different owner profile.",
+      "required": false,
+      "value": ""
+    },
+    "OWNER_ID": {
+      "description": "YOUR numeric Telegram ID.",
+      "required": true,
+      "value": ""
+    },
+    "AXIOM_UID": {
+      "description": "Leave empty. It follows OWNER_ID. Only set it to open a different owner profile.",
+      "required": false,
+      "value": ""
+    },
+    "DEV_LIST": {
+      "description": "Space-separated list of developer user IDs. Default in repo: \"8903246123\" Leave empty to follow OWNER_ID.",
+      "required": false,
+      "value": ""
+    },
+    "SUDO_USERS": {
+      "description": "Space-separated list of sudo user IDs. Default in repo: \"8903246123\" Leave empty to follow OWNER_ID.",
+      "required": false,
+      "value": ""
+    },
+    "SUPPORT_USERS": {
+      "description": "Space-separated list of support user IDs. Default in repo: \"8903246123\" Leave empty to follow OWNER_ID.",
+      "required": false,
+      "value": ""
+    },
+    "WHITELIST_USERS": {
+      "description": "Space-separated list of whitelisted user IDs. Default in repo: \"8903246123\" Leave empty to follow OWNER_ID.",
+      "required": false,
+      "value": ""
+    },
+    "LOGGER_ID": {
+      "description": "Logger user ID (int). Defaults to 0.",
+      "required": false,
+      "value": "0"
+    },
+    "LOG_GROUP_ID": {
+      "description": "Chat id of group for logging bot's activities. Defaults to 0.",
+      "required": false,
+      "value": "0"
+    },
+    "LOGS_CHANNEL": {
+      "description": "Channel id or username for logs. If set, code will try to send restart / log messages here.",
+      "required": false
+    },
+    "SUPPORT_GROUP": {
+      "description": "Support group link/username. Default in code: https://t.me/Axlomm",
+      "required": false,
+      "value": "https://t.me/Axlomm"
+    },
+    "SUPPORT_CHAT": {
+      "description": "Support chat short name. Default: Axlomm",
+      "required": false,
+      "value": "Axlomm"
+    },
+    "UPDATE_CHANNEL": {
+      "description": "Update channel short name. Default: AxiomBots",
+      "required": false,
+      "value": "AxiomBots"
+    },
+    "BOT_USERNAME": {
+      "description": "Bot username, used for forming links. Default in code: @AxiomSecuredBot",
+      "required": false,
+      "value": "@AxiomSecuredBot"
+    },
+    "BOT_NAME": {
+      "description": "Human-readable bot name. Default present in code.",
+      "required": false
+    },
+    "USER_STRING": {
+      "description": "User session string (for userbots / voice client). Optional.",
+      "required": false
+    },
+    "GIST_TOKEN": {
+      "description": "GitHub Gist token (optional)",
+      "required": false
+    },
+    "WEB_URL": {
+      "description": "URL to ping for keep-alive (optional). When set, the bot will ping this every WEB_SLEEP seconds.",
+      "required": false
+    },
+    "KEEP_ALIVE": {
+      "description": "Whether to run the keep-alive pinger (True/False). Default: True in code.",
+      "required": false,
+      "value": "True"
+    },
+    "PORT": {
+      "description": "Port for web server. Heroku provides $PORT automatically; leave unset so Heroku sets it.",
+      "required": false
+    },
+    "WEB_SERVER_BIND_ADDRESS": {
+      "description": "Bind address for web server (default 0.0.0.0).",
+      "required": false,
+      "value": "0.0.0.0"
+    },
+    "WEB_SLEEP": {
+      "description": "Interval (seconds) between keep-alive pings. Default: 240",
+      "required": false,
+      "value": "240"
+    },
+    "AUTO_DEL": {
+      "description": "Auto delete interval (seconds). Default: 10",
+      "required": false,
+      "value": "10"
+    },
+    "BTN_COLUMNS": {
+      "description": "Number of columns in inline button grid. Default: 3",
+      "required": false,
+      "value": "3"
+    },
+    "BTN_ROWS": {
+      "description": "Number of rows in inline button grid. Default: 3",
+      "required": false,
+      "value": "3"
+    },
+    "PM_START_IMG": {
+      "description": "PM start image URL (optional). Default provided in code.",
+      "required": false
+    },
+    "HELP_CMD_IMG": {
+      "description": "Help command image URL (optional).",
+      "required": false
+    },
+    "HELP_MODULE_IMG": {
+      "description": "Help module image URL (optional).",
+      "required": false
+    },
+    "START_IMG": {
+      "description": "Start image URL (optional).",
+      "required": false
+    },
+    "FORCE_JOIN_IMG": {
+      "description": "Force-join image URL (optional).",
+      "required": false
+    },
+    "STREAM_MOD": {
+      "description": "Enable streaming module (True/False). Default: False",
+      "required": false,
+      "value": "False"
+    },
+    "AF_FILE_DEL_TIME": {
+      "description": "Auto file delete time (seconds). Default in code: 1800",
+      "required": false,
+      "value": "1800"
+    },
+    "AF_SUB_CHAT": {
+      "description": "Auto filter subscription chat (default @AxiomBots)",
+      "required": false,
+      "value": "@AxiomBots"
+    },
+    "FILE_DB_CHANNEL": {
+      "description": "Channel id used for file store (int). Default: 0",
+      "required": false,
+      "value": "0"
+    },
+    "AF_SUB_TEXT": {
+      "description": "Text template shown for file access (multiline). Default exists in repo.",
+      "required": false
+    },
+    "AF_QS_TEXT": {
+      "description": "Quick search prompt template. Default exists in repo.",
+      "required": false
+    },
+    "MUSIC_BOT_USERNAME": {
+      "description": "Username of YOUR music bot (with or without @). The Axiom Music buttons open it. Empty hides the button.",
+      "required": false
+    },
+    "GROQ_MODEL": {
+      "description": "Groq chat model. Default openai/gpt-oss-120b.",
+      "required": false
+    },
+    "GEMINI_MODEL": {
+      "description": "Gemini model. Default gemini-3.8-flash.",
+      "required": false
+    },
+    "CF_CHAT_MODEL": {
+      "description": "Cloudflare chat model for the chatbot. Leave empty for the built-in list.",
+      "required": false
+    },
+    "RICH_MESSAGES": {
+      "description": "1 = rich messages (default). 0 = switch the rich layer off.",
+      "required": false
+    },
+    "MEDIA_SPOILER": {
+      "description": "1 = spoiler on every photo and video (default). 0 = off.",
+      "required": false
+    },
+    "PREMIUM_EMOJI": {
+      "description": "auto (default) follows the owner's Premium status. 1 = always use premium emoji. 0 = never.",
+      "required": false
+    },
+    "OPENAI_API_KEY": {
+      "description": "OpenAI key for the chatbot. Several keys: separate with spaces.",
+      "required": false
+    },
+    "ANTHROPIC_API_KEY": {
+      "description": "Claude key for the chatbot.",
+      "required": false
+    },
+    "OPENROUTER_API_KEY": {
+      "description": "OpenRouter key for the chatbot.",
+      "required": false
+    },
+    "XAI_API_KEY": {
+      "description": "Grok (xAI) key for the chatbot.",
+      "required": false
+    },
+    "DEEPSEEK_API_KEY": {
+      "description": "DeepSeek key for the chatbot.",
+      "required": false
+    },
+    "MISTRAL_API_KEY": {
+      "description": "Mistral key for the chatbot.",
+      "required": false
+    },
+    "TOGETHER_API_KEY": {
+      "description": "Together AI key for the chatbot.",
+      "required": false
+    },
+    "AI_API_KEY": {
+      "description": "Any other OpenAI-style API: key (needs AI_BASE_URL).",
+      "required": false
+    },
+    "AI_BASE_URL": {
+      "description": "Any other OpenAI-style API: full chat completions URL.",
+      "required": false
+    },
+    "AI_MODEL": {
+      "description": "Any other OpenAI-style API: model name.",
+      "required": false
+    },
+    "AI_PROVIDERS": {
+      "description": "Optional order, for example: groq,gemini,openai",
+      "required": false
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1
+    }
+  },
+  "repository": "https://github.com/Abbraxas/AxiomRobot"
+}
